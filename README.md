@@ -4,6 +4,22 @@ Personal repository: a ROS 2 Lyrical workspace that runs **Cartographer (mapping
 Nav2 (navigation) on the Raspberry Pi** of a TurtleBot3 Waffle Pi with OpenManipulator-X.
 The laptop only runs RViz.
 
+## Real drives
+
+Nav2 on the real robot on 2026-12-29: the 7 waypoints of `nav2waypoints/wp1.yaml`
+with RViz "Waypoint Following", map `sim/map/arena_real_1`, 8× speed. Drawn from the
+recorded bags: map, path driven (blue), current global path (white), filtered LiDAR
+(red), footprint (yellow), goals (green, filled when reached). Positions are what AMCL
+estimated, not measured from outside.
+
+| real5: 7 of 7, about 168 s | real6: 7 of 7 with three boxes, about 183 s |
+|---|---|
+| ![real5](docs/real5.gif) | ![real6](docs/real6.gif) |
+
+In real6 the way from 3 to 4 was blocked, so the robot went round (7.5 m); on the way
+from 6 to 7 a box was taken away and about 1.7 s later the path changed from 7.1 m to
+3.3 m. Full-size videos: `docs/real5.mp4`, `docs/real6.mp4`. Details: `test/README.md`.
+
 ## Hardware
 
 | Part | What |
@@ -33,6 +49,7 @@ whole Pi on average, 45–46 % at most.
 | `nav2waypoints/` | | | waypoints for checking Nav2 (frame of `sim/map/arena_real_1`) |
 | `sim/` | | | the arena and robot in Gazebo, to try `tb3_nav2` without the robot |
 | `test/` | | | how Nav2 was tested and the results (real robot and Gazebo) |
+| `docs/` | | | videos of the real drives |
 
 ## Versions used
 
