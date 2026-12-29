@@ -72,7 +72,7 @@ lifecycle_manager_nav2: starts them 5 s after launch (the RViz Nav2 panel looks 
 | Footprint | front corners cut, padding 0.03 m | with a box + 0.1 m padding no path existed beside a wall |
 | Costmaps | global 5 cm, inflation scale 5.0; local 2.5 cm, scale 3.0 | 5 cm local cells blocked turning in narrow slots |
 | Behavior tree | replan 10 Hz, none within 25 cm of the goal | a new path at the goal made the robot swing between turning and creeping |
-| Recovery | 9 tries; each one: spin +90° / spin -90° / back up 5 cm in turn, then AMCL update, clear global costmap | the shim only turns the short way; the lidar cannot see behind the arm |
+| Recovery | 9 tries; each one: spin +90° / spin -90° / back up 10 cm in turn, then AMCL update, clear global costmap | the shim only turns the short way; the lidar cannot see behind the arm |
 
 Pi load in Gazebo (2026-12-28): whole Pi 28 % average, 31 % max,
 controller_server about 20 % of one core, no missed control cycles.
@@ -99,6 +99,7 @@ controller_server about 24 % of one core, no missed control cycles.
 - **12-29 10:32** (`-backonly`): `vx_min` 0 → -0.1, recovery backs up 5 cm every third try.
 - **12-29 10:53** (`-boxfootprint`): recovery turns ±90° or backs up in turn,
   25 → 9 tries; global inflation scale 3.0 → 5.0.
-- **12-29 11:06**: footprint with cut front corners, padding 0.1 → 0.03 (final).
+- **12-29 11:06**: footprint with cut front corners, padding 0.1 → 0.03.
+- **12-29 16:20**: recovery backs up 10 cm instead of 5 cm (5 cm was hard to see on the robot).
 
 The arm backup (`.backup-20261228-arm`) is summarized at the end of `src/bringup/README.md`.

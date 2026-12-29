@@ -29,12 +29,12 @@
       </Sequence>
       <Sequence>
         <!-- One of these per try, and at once the next one if something is in the way: the shim only ever turns the
-             short way round, and beside a wall the other way is often free. Backing comes last and only 3 x 5 cm in
+             short way round, and beside a wall the other way is often free. Backing comes last and only 3 x 10 cm in
              all, because the lidar does not see what is right behind the arm. -->
         <RoundRobin name="TurnOrBackUp" wrap_around="true">
           <Spin spin_dist="1.57" time_allowance="6.0"/>
           <Spin spin_dist="-1.57" time_allowance="6.0"/>
-          <BackUp backup_dist="0.05" backup_speed="0.05" time_allowance="3.0"/>
+          <BackUp backup_dist="0.10" backup_speed="0.05" time_allowance="4.0"/>
         </RoundRobin>
         <Repeat num_cycles="5">
           <Delay delay_msec="400">

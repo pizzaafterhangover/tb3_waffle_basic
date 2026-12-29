@@ -1,7 +1,7 @@
 # Values from waffle_mpx/nav_bench A8 (tested in Gazebo and on the Pi, 2026-12-24) with 0.26 m/s,
 # except the planner (NavFn with A* here, Dijkstra there) and the controller: MPPI behind a rotation shim.
 # Tuned in Gazebo on 2026-12-28 (waffle_mpx/nav_bench/mppi), adjusted on the real robot on 2026-12-29: may back
-# out (vx_min -0.1), recovery turns +-90 deg or backs up 5 cm, global inflation scale 5.0, cut front corners with
+# out (vx_min -0.1), recovery turns +-90 deg or backs up 10 cm (5 cm in those drives), global inflation scale 5.0, cut front corners with
 # 3 cm padding. Two real drives then reached 7 of 7 waypoints, one of them with three boxes in the way.
 # Every LiDAR user reads /scan_filtered, which nav2.launch.py makes from /scan without the folded arm.
 map_server:
