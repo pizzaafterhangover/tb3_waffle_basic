@@ -18,7 +18,7 @@ nav2/
 ├── launch/nav2.launch.py   scan filter + Nav2 servers + lifecycle_manager_nav2
 ├── config/nav2.yaml        all parameters
 ├── config/navigate.xml     behavior tree (10 Hz replanning)
-└── map/my_map2.*           default map
+└── map/my_map2.*           default map (the arena in another frame than sim/map/arena_real_1)
 ```
 
 ## Run
@@ -39,8 +39,12 @@ not `pa28pi.local`: mDNS is unreliable here, and the Pi's DHCP address changes
 ## Test waypoints
 
 `~/workspaces/ros_ws/nav2waypoints/wp1.yaml` holds 7 waypoints made to check
-Nav2 on `my_map2`. Load them in RViz's Nav2 panel (Waypoint / Nav Through Poses
-mode, "Load WPs") and start "Waypoint Following".
+Nav2. **They are in the frame of `sim/map/arena_real_1.yaml`**, the map the real
+drives of 2026-12-29 used, so start Nav2 with
+`map:=$HOME/workspaces/ros_ws/sim/map/arena_real_1.yaml`. The default `my_map2`
+shows the same arena turned by about 92°: there one of the points lies 7 cm from a wall.
+Load them in RViz's Nav2 panel (Waypoint / Nav Through Poses mode, "Load WPs") and
+start "Waypoint Following". Results: `test/README.md`.
 
 ## How it is put together
 

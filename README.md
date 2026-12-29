@@ -30,7 +30,9 @@ whole Pi on average, 45–46 % at most.
 | `src/nav2` | `tb3_nav2` | 0.1.0 | Nav2: AMCL, NavFn A*, MPPI behind a rotation shim |
 | `patches/` | | | changes Cartographer needs to build and run on Ubuntu 26.04 |
 | `maps/` | | | saved maps |
-| `nav2waypoints/` | | | waypoints for checking Nav2 |
+| `nav2waypoints/` | | | waypoints for checking Nav2 (frame of `sim/map/arena_real_1`) |
+| `sim/` | | | the arena and robot in Gazebo, to try `tb3_nav2` without the robot |
+| `test/` | | | how Nav2 was tested and the results (real robot and Gazebo) |
 
 ## Versions used
 
@@ -169,5 +171,7 @@ ros2 run rviz2 rviz2 -d /opt/ros/lyrical/share/nav2_bringup/rviz/nav2_default_vi
 ```
 
 Set "2D Pose Estimate" if the robot did not start where the map was started, then send
-a "Nav2 Goal" or load `nav2waypoints/wp1.yaml` for waypoint following.
+a "Nav2 Goal". For `nav2waypoints/wp1.yaml` start Nav2 with
+`map:=$HOME/workspaces/ros_ws/sim/map/arena_real_1.yaml`: the waypoints are in that map's
+frame (the same arena as `my_map2`, turned by about 92°).
 Settings, results and history: `src/nav2/README.md`.
