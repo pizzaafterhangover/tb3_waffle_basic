@@ -1,0 +1,33 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7a80f16..f178308 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -340,6 +340,10 @@ target_include_directories(${PROJECT_NAME} PUBLIC
+     $<INSTALL_INTERFACE:include>
+ )
+ 
++# Newer abseil dropped the unprefixed thread-safety macros used in public headers; force the compat header on
++# this package and its consumers.
++target_compile_options(${PROJECT_NAME} PUBLIC "SHELL:-include cartographer/common/absl_compat.h")
++
+ install(
+   TARGETS ${PROJECT_NAME}
+   EXPORT CartographerExport
+diff --git a/cartographer/common/absl_compat.h b/cartographer/common/absl_compat.h
+new file mode 100644
+index 0000000..ccf5708b
+--- /dev/null
++++ b/cartographer/common/absl_compat.h
+@@ -0,0 +1,12 @@
++// Newer abseil (Ubuntu 26.04) removed the unprefixed thread-safety macros cartographer still uses.
++#pragma once
++#include "absl/base/thread_annotations.h"
++#ifndef GUARDED_BY
++#define GUARDED_BY(x) ABSL_GUARDED_BY(x)
++#endif
++#ifndef EXCLUSIVE_LOCKS_REQUIRED
++#define EXCLUSIVE_LOCKS_REQUIRED(...) ABSL_EXCLUSIVE_LOCKS_REQUIRED(__VA_ARGS__)
++#endif
++#ifndef LOCKS_EXCLUDED
++#define LOCKS_EXCLUDED(...) ABSL_LOCKS_EXCLUDED(__VA_ARGS__)
++#endif
