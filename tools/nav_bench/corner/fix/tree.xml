@@ -1,0 +1,46 @@
+<root BTCPP_format="4" main_tree_to_execute="Segment">
+  <BehaviorTree ID="Segment">
+    <!-- navigate.xml that tries again by itself. No driving backwards. A box on the way: look for a way around it. -->
+    <!-- ForceSuccess: on the Pi a service sometimes answers too late, and a failed step here would end the goal instead of trying again. -->
+    <!-- A new goal during a drive empties {path}, and FollowPath then finishes the old path and reports the new goal as reached.
+         So plan again, but only when the goal is new (navigate_w_replanning_only_if_goal_is_updated.xml of Nav2 does the same). -->
+    <PipelineSequence name="PlanAgainOnlyForANewGoal">
+      <GoalUpdatedController>
+      <!-- No way found: mostly a wrong heading, so walls seen by the laser cover the way. Stand still, let AMCL compare
+           5 more scans with the map, forget what the global map collected and plan again (3 times). -->
+      <RecoveryNode number_of_retries="3" name="PlanWithRetries">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        <Sequence>
+          <Repeat num_cycles="5">
+            <Delay delay_msec="300">
+              <!-- The only ready-made step that calls a service without fields; this service makes AMCL update without motion. -->
+              <ForceSuccess><ReinitializeGlobalLocalization service_name="request_nomotion_update"/></ForceSuccess>
+            </Delay>
+          </Repeat>
+          <ForceSuccess><ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/></ForceSuccess>
+          <Delay delay_msec="500"><AlwaysSuccess/></Delay>
+        </Sequence>
+      </RecoveryNode>
+      </GoalUpdatedController>
+      <!-- Something stands on the way: wait 2 s, make a new path with what the laser sees now and follow it (25 times, then the goal fails).
+           No new path found: keep the old one and wait for the way to clear. wait.xml, the tested one, always keeps the old path. -->
+      <RecoveryNode number_of_retries="25" name="FollowWithRetries">
+        <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker"
+                    progress_checker_id="progress_checker" path_handler_id="PathHandler"/>
+        <Sequence>
+          <Repeat num_cycles="5">
+            <Delay delay_msec="400">
+              <ForceSuccess><ReinitializeGlobalLocalization service_name="request_nomotion_update"/></ForceSuccess>
+            </Delay>
+          </Repeat>
+          <ForceSuccess>
+            <Sequence>
+              <ComputePathToPose goal="{goal}" path="{new_path}" planner_id="GridBased"/>
+              <SetBlackboard value="{new_path}" output_key="path"/>
+            </Sequence>
+          </ForceSuccess>
+        </Sequence>
+      </RecoveryNode>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

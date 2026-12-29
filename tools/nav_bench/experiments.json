@@ -1,0 +1,1031 @@
+{
+ "N0": {
+  "note": "real_nav2.bash as it is: RPP + Dijkstra, all 11 servers"
+ },
+ "F1": {
+  "base": "N0",
+  "note": "Cartographer walls are 65-99, Nav2 only takes 100 as a wall",
+  "set": {
+   "global_costmap.lethal_cost_threshold": 65
+  }
+ },
+ "F1_070": {
+  "base": "N0",
+  "note": "chosen on 2026-12-23: walls stay closed on 20 saved maps, one extra try after the box against six with 65",
+  "set": {
+   "global_costmap.lethal_cost_threshold": 70
+  }
+ },
+ "F1_075": {
+  "base": "N0",
+  "note": "higher: a box that is gone fades sooner, but thin walls may open",
+  "set": {
+   "global_costmap.lethal_cost_threshold": 75
+  }
+ },
+ "F1_085": {
+  "base": "N0",
+  "note": "higher: a box that is gone fades sooner, but thin walls may open",
+  "set": {
+   "global_costmap.lethal_cost_threshold": 85
+  }
+ },
+ "CTRL_cpu_up": {
+  "base": "F1_070",
+  "note": "must cost more",
+  "set": {
+   "local_costmap.resolution": 0.025,
+   "local_costmap.update_frequency": 10.0
+  }
+ },
+ "CTRL_drive_down": {
+  "base": "F1",
+  "note": "must cut corners",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.8
+  }
+ },
+ "CTRL_safety_down": {
+  "base": "F1",
+  "note": "must touch the box; never run this on a robot",
+  "pc_only": true,
+  "set": {
+   "local_costmap.plugins": [
+    "inflation_layer"
+   ],
+   "collision_monitor.enabled": false
+  }
+ },
+ "D_carto": {
+  "base": "F1_070",
+  "note": "Cartographer alone",
+  "launch": {
+   "servers": []
+  }
+ },
+ "D_no_local_inflation": {
+  "base": "F1_070",
+  "set": {
+   "local_costmap.plugins": [
+    "voxel_layer"
+   ]
+  }
+ },
+ "D_no_voxel": {
+  "base": "F1_070",
+  "set": {
+   "local_costmap.plugins": [
+    "inflation_layer"
+   ]
+  }
+ },
+ "D_no_global_obstacle": {
+  "base": "F1_070",
+  "set": {
+   "global_costmap.plugins": [
+    "static_layer",
+    "inflation_layer"
+   ]
+  }
+ },
+ "D_no_global_inflation": {
+  "base": "F1_070",
+  "set": {
+   "global_costmap.plugins": [
+    "static_layer",
+    "obstacle_layer"
+   ]
+  }
+ },
+ "D_needed_servers": {
+  "base": "F1_070",
+  "set": {
+   "bt_navigator.navigators": [
+    "navigate_to_pose"
+   ]
+  },
+  "launch": {
+   "servers": [
+    "planner_server",
+    "controller_server",
+    "bt_navigator",
+    "velocity_smoother",
+    "collision_monitor"
+   ]
+  }
+ },
+ "D_idle_servers": {
+  "base": "F1_070",
+  "note": "only the six servers that navigate.xml never calls, to see what they cost with and without /clock",
+  "launch": {
+   "servers": [
+    "smoother_server",
+    "route_server",
+    "behavior_server",
+    "waypoint_follower",
+    "docking_server",
+    "following_server"
+   ]
+  }
+ },
+ "F3_020": {
+  "base": "F1_070",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.2
+  }
+ },
+ "F3_030": {
+  "base": "F1_070",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.3
+  }
+ },
+ "F3_035": {
+  "base": "F1_070",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.35
+  }
+ },
+ "F3_040": {
+  "base": "F1_070",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.4
+  }
+ },
+ "K0_blind": {
+  "base": "F1",
+  "note": "only the collision monitor of N0 is left: does it stop before the box? In December it pushed one",
+  "pc_only": true,
+  "set": {
+   "controller_server.FollowPath.use_collision_detection": false
+  }
+ },
+ "K1_004_blind": {
+  "base": "K0_blind",
+  "note": "the stop zone alone, without the check of the controller; it stops forward driving only, a zone for every motion also blocked turning away from a wall",
+  "pc_only": true,
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.165, 0.14], [0.165, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  }
+ },
+ "K1_004": {
+  "base": "F1_070",
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.165, 0.14], [0.165, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  },
+  "note": "it stops forward driving only, a zone for every motion also blocked turning away from a wall"
+ },
+ "K1_007_blind": {
+  "base": "K0_blind",
+  "note": "the stop zone alone, without the check of the controller; it stops forward driving only, a zone for every motion also blocked turning away from a wall",
+  "pc_only": true,
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.195, 0.14], [0.195, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  }
+ },
+ "K1_007": {
+  "base": "F1_070",
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.195, 0.14], [0.195, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  },
+  "note": "it stops forward driving only, a zone for every motion also blocked turning away from a wall"
+ },
+ "K1_010_blind": {
+  "base": "K0_blind",
+  "note": "the stop zone alone, without the check of the controller; it stops forward driving only, a zone for every motion also blocked turning away from a wall",
+  "pc_only": true,
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.225, 0.14], [0.225, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  }
+ },
+ "K1_010": {
+  "base": "F1_070",
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.225, 0.14], [0.225, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  },
+  "note": "it stops forward driving only, a zone for every motion also blocked turning away from a wall"
+ },
+ "N1": {
+  "base": "F1_070",
+  "note": "fixed on 2026-12-23: lethal threshold 70, lookahead as it was, stop zone 0.04 m; it stays as it is from here",
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.165, 0.14], [0.165, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   }
+  }
+ },
+ "N2": {
+  "base": "N1",
+  "note": "local costmap cells of 2.5 cm: with 5 cm cells RPP takes a wall 6-7 cm away for a collision and gives up",
+  "set": {
+   "local_costmap.resolution": 0.025
+  }
+ },
+ "N2_W2": {
+  "base": "N2",
+  "set": {
+   "local_costmap.width": 2,
+   "local_costmap.height": 2
+  }
+ },
+ "N3": {
+  "base": "N2",
+  "note": "after the box: no plans through cells the map does not know yet, and at least 0.225 m from the robot centre to a wall cell. NavFn only keeps 0.135 m, less than half the width of the robot (0.16 m)",
+  "set": {
+   "planner_server.GridBased.allow_unknown": false,
+   "global_costmap.footprint_padding": 0.1
+  }
+ },
+ "N4": {
+  "base": "N3",
+  "note": "what the lidar sees within 0.6 m overwrites the saved map, so a removed box is gone in a second instead of up to 3 minutes. From 0.8 m on it opened walls in the recordings. No footprint clearing: with the padding it would erase walls beside the robot",
+  "set": {
+   "global_costmap.plugins": [
+    "static_layer",
+    "obstacle_layer",
+    "near_layer",
+    "inflation_layer"
+   ],
+   "global_costmap.near_layer": {
+    "plugin": "nav2_costmap_2d::ObstacleLayer",
+    "enabled": true,
+    "combination_method": 0,
+    "footprint_clearing_enabled": false,
+    "observation_sources": "scan",
+    "scan": {
+     "topic": "scan",
+     "max_obstacle_height": 2.0,
+     "clearing": true,
+     "marking": true,
+     "data_type": "LaserScan",
+     "raytrace_max_range": 0.6,
+     "raytrace_min_range": 0.0,
+     "obstacle_max_range": 0.7,
+     "obstacle_min_range": 0.0
+    }
+   }
+  }
+ },
+ "N5": {
+  "base": "N4",
+  "note": "N4 with the layout of S12: five servers in one process. S3 saved less than the runs differ",
+  "set": {
+   "bt_navigator.navigators": [
+    "navigate_to_pose"
+   ]
+  },
+  "launch": {
+   "servers": [
+    "planner_server",
+    "controller_server",
+    "bt_navigator",
+    "velocity_smoother",
+    "collision_monitor"
+   ],
+   "composition": true
+  }
+ },
+ "N5_X": {
+  "base": "N5",
+  "note": "all four that only work while driving at their cheapest value; if this saves less than 2 % of a core, none of them is tested alone",
+  "set": {
+   "controller_server.controller_frequency": 10.0,
+   "velocity_smoother.smoothing_frequency": 10.0,
+   "bt_navigator.bt_loop_duration": 50,
+   "controller_server.PathHandler.prune_distance": 1.0
+  }
+ },
+ "N5_C": {
+  "base": "N5",
+  "note": "N5_X taken apart: controller at 10 Hz",
+  "set": {
+   "controller_server.controller_frequency": 10.0
+  }
+ },
+ "N5_V": {
+  "base": "N5",
+  "note": "N5_X taken apart: velocity smoother at 10 Hz; the collision monitor runs once per command, so it slows down too",
+  "set": {
+   "velocity_smoother.smoothing_frequency": 10.0
+  }
+ },
+ "N5_B": {
+  "base": "N5",
+  "note": "N5_X taken apart: behaviour tree every 50 ms",
+  "set": {
+   "bt_navigator.bt_loop_duration": 50
+  }
+ },
+ "N5_P": {
+  "base": "N5",
+  "note": "N5_X taken apart: follow only the next 1 m of the path",
+  "set": {
+   "controller_server.PathHandler.prune_distance": 1.0
+  }
+ },
+ "N6": {
+  "base": "N5",
+  "note": "N5 with the one change that clearly saved CPU while driving (8.3 % of a core): behaviour tree every 50 ms",
+  "set": {
+   "bt_navigator.bt_loop_duration": 50
+  }
+ },
+ "S1": {
+  "base": "N3",
+  "set": {
+   "bt_navigator.navigators": [
+    "navigate_to_pose"
+   ]
+  },
+  "launch": {
+   "servers": [
+    "planner_server",
+    "controller_server",
+    "bt_navigator",
+    "velocity_smoother",
+    "collision_monitor"
+   ]
+  }
+ },
+ "S2": {
+  "base": "N3",
+  "launch": {
+   "composition": true
+  }
+ },
+ "S3": {
+  "base": "S2",
+  "launch": {
+   "intra_process": true
+  }
+ },
+ "S12": {
+  "base": "S1",
+  "note": "S1 and S2 together",
+  "launch": {
+   "composition": true
+  }
+ },
+ "S123": {
+  "base": "S12",
+  "note": "S1, S2 and S3 together",
+  "launch": {
+   "intra_process": true
+  }
+ },
+ "L1": {
+  "base": "N1",
+  "set": {
+   "local_costmap.plugins": [
+    "obstacle_layer",
+    "inflation_layer"
+   ],
+   "local_costmap.obstacle_layer": {
+    "plugin": "nav2_costmap_2d::ObstacleLayer",
+    "enabled": true,
+    "observation_sources": "scan",
+    "scan": {
+     "topic": "scan",
+     "max_obstacle_height": 2.0,
+     "clearing": true,
+     "marking": true,
+     "data_type": "LaserScan",
+     "raytrace_max_range": 3.0,
+     "raytrace_min_range": 0.0,
+     "obstacle_max_range": 2.5,
+     "obstacle_min_range": 0.0
+    }
+   }
+  }
+ },
+ "L2_2": {
+  "base": "N1",
+  "set": {
+   "local_costmap.update_frequency": 2.0
+  }
+ },
+ "L2_3": {
+  "base": "N1",
+  "set": {
+   "local_costmap.update_frequency": 3.0
+  }
+ },
+ "L2_4": {
+  "base": "N1",
+  "set": {
+   "local_costmap.update_frequency": 4.0
+  }
+ },
+ "L3_2": {
+  "base": "N1",
+  "set": {
+   "local_costmap.width": 2,
+   "local_costmap.height": 2
+  }
+ },
+ "L4_030": {
+  "base": "N1",
+  "set": {
+   "local_costmap.inflation_layer.inflation_radius": 0.3
+  }
+ },
+ "L4_040": {
+  "base": "N1",
+  "set": {
+   "local_costmap.inflation_layer.inflation_radius": 0.4
+  }
+ },
+ "L4_050": {
+  "base": "N1",
+  "set": {
+   "local_costmap.inflation_layer.inflation_radius": 0.5
+  }
+ },
+ "L4_060": {
+  "base": "N1",
+  "set": {
+   "local_costmap.inflation_layer.inflation_radius": 0.6
+  }
+ },
+ "L5_20": {
+  "base": "N1",
+  "set": {
+   "local_costmap.voxel_layer.scan.raytrace_max_range": 2.0,
+   "local_costmap.voxel_layer.scan.obstacle_max_range": 1.5
+  }
+ },
+ "L5_25": {
+  "base": "N1",
+  "set": {
+   "local_costmap.voxel_layer.scan.raytrace_max_range": 2.5,
+   "local_costmap.voxel_layer.scan.obstacle_max_range": 2.0
+  }
+ },
+ "L6_05": {
+  "base": "N1",
+  "set": {
+   "local_costmap.publish_frequency": 0.5
+  }
+ },
+ "L6_10": {
+  "base": "N1",
+  "set": {
+   "local_costmap.publish_frequency": 1.0
+  }
+ },
+ "G1": {
+  "base": "N1",
+  "set": {
+   "global_costmap.plugins": [
+    "static_layer",
+    "inflation_layer"
+   ]
+  }
+ },
+ "G2_025": {
+  "base": "N1",
+  "set": {
+   "global_costmap.update_frequency": 0.25
+  }
+ },
+ "G2_050": {
+  "base": "N1",
+  "set": {
+   "global_costmap.update_frequency": 0.5
+  }
+ },
+ "G2_075": {
+  "base": "N1",
+  "set": {
+   "global_costmap.update_frequency": 0.75
+  }
+ },
+ "G3_030": {
+  "base": "N1",
+  "set": {
+   "global_costmap.inflation_layer.inflation_radius": 0.3
+  }
+ },
+ "G3_040": {
+  "base": "N1",
+  "set": {
+   "global_costmap.inflation_layer.inflation_radius": 0.4
+  }
+ },
+ "G3_050": {
+  "base": "N1",
+  "set": {
+   "global_costmap.inflation_layer.inflation_radius": 0.5
+  }
+ },
+ "G3_060": {
+  "base": "N1",
+  "set": {
+   "global_costmap.inflation_layer.inflation_radius": 0.6
+  }
+ },
+ "G4_3": {
+  "base": "N1",
+  "launch": {
+   "grid_period": 3.0
+  }
+ },
+ "G4_2": {
+  "base": "N1",
+  "launch": {
+   "grid_period": 2.0
+  }
+ },
+ "C1_10": {
+  "base": "N1",
+  "set": {
+   "controller_server.controller_frequency": 10.0
+  }
+ },
+ "C1_15": {
+  "base": "N1",
+  "set": {
+   "controller_server.controller_frequency": 15.0
+  }
+ },
+ "C2_10": {
+  "base": "N1",
+  "set": {
+   "controller_server.PathHandler.prune_distance": 1.0
+  }
+ },
+ "C2_15": {
+  "base": "N1",
+  "set": {
+   "controller_server.PathHandler.prune_distance": 1.5
+  }
+ },
+ "V1_10": {
+  "base": "C1_10",
+  "note": "never slower than the controller",
+  "set": {
+   "velocity_smoother.smoothing_frequency": 10.0
+  }
+ },
+ "V1_15": {
+  "base": "C1_15",
+  "note": "never slower than the controller",
+  "set": {
+   "velocity_smoother.smoothing_frequency": 15.0
+  }
+ },
+ "B1_50": {
+  "base": "N1",
+  "set": {
+   "bt_navigator.bt_loop_duration": 50
+  }
+ },
+ "B1_30": {
+  "base": "N1",
+  "set": {
+   "bt_navigator.bt_loop_duration": 30
+  }
+ },
+ "A0": {
+  "base": "N0",
+  "note": "exactly what real_nav2.bash starts: fixed map, AMCL, all eleven servers, each in its own process",
+  "set": {},
+  "launch": {
+   "amcl": true
+  }
+ },
+ "A1": {
+  "base": "A0",
+  "note": "what was chosen with Cartographer, without the changes that only its map needed (lethal threshold, no unknown cells, near layer)",
+  "set": {
+   "collision_monitor.polygons": [
+    "FootprintApproach",
+    "StopZone"
+   ],
+   "collision_monitor.StopZone": {
+    "type": "velocity_polygon",
+    "action_type": "stop",
+    "min_points": 3,
+    "visualize": false,
+    "enabled": true,
+    "holonomic": false,
+    "velocity_polygons": [
+     "forward",
+     "turn"
+    ],
+    "forward": {
+     "points": "[[0.165, 0.14], [0.165, -0.14], [0.125, -0.14], [0.125, 0.14]]",
+     "linear_min": 0.005,
+     "linear_max": 1.0,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    },
+    "turn": {
+     "points": "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]",
+     "linear_min": -1.0,
+     "linear_max": 0.005,
+     "theta_min": -2.0,
+     "theta_max": 2.0
+    }
+   },
+   "local_costmap.resolution": 0.025,
+   "global_costmap.footprint_padding": 0.1,
+   "bt_navigator.bt_loop_duration": 50,
+   "bt_navigator.navigators": [
+    "navigate_to_pose"
+   ]
+  },
+  "launch": {
+   "servers": [
+    "planner_server",
+    "controller_server",
+    "bt_navigator",
+    "velocity_smoother",
+    "collision_monitor"
+   ],
+   "composition": true
+  }
+ },
+ "A2": {
+  "base": "A1",
+  "note": "AMCL corrects the pose every 0.1 m and 0.1 rad: in two recorded drives the largest error fell from 12.9 and 11.1 cm to 7.4 and 8.5 cm",
+  "set": {
+   "amcl.update_min_d": 0.1,
+   "amcl.update_min_a": 0.1
+  }
+ },
+ "A2_10": {
+  "base": "A2",
+  "note": "A2 with the behaviour tree at its old 10 ms, to find out what makes a goal hang (1 of 364 with 50 ms in one process)",
+  "set": {
+   "bt_navigator.bt_loop_duration": 10
+  }
+ },
+ "A2_apart": {
+  "base": "A2",
+  "note": "A2 with the five servers each in its own process, to find out what makes a goal hang",
+  "set": {},
+  "launch": {
+   "composition": false
+  }
+ },
+ "A3": {
+  "base": "A2",
+  "note": "A2 with the five servers each in its own process: a goal hung in 2 of 2603 quick goals in one process, in 0 of 5973 apart",
+  "set": {},
+  "launch": {
+   "composition": false
+  }
+ },
+ "A3_F2": {
+  "base": "A3",
+  "note": "A3 with the global map updated twice a second",
+  "set": {
+   "global_costmap.update_frequency": 2.0
+  }
+ },
+ "A3_F5": {
+  "base": "A3",
+  "note": "A3 with the global map updated five times a second",
+  "set": {
+   "global_costmap.update_frequency": 5.0
+  }
+ },
+ "A3_T35": {
+  "base": "A3",
+  "note": "A3 with the goal tolerance 3.5 cm",
+  "set": {
+   "controller_server.general_goal_checker.xy_goal_tolerance": 0.035
+  }
+ },
+ "A3_T25": {
+  "base": "A3",
+  "note": "A3 with the goal tolerance 2.5 cm",
+  "set": {
+   "controller_server.general_goal_checker.xy_goal_tolerance": 0.025
+  }
+ },
+ "A4": {
+  "base": "A3",
+  "note": "A3 with the two values that passed on 2026-12-24 10:22: global map at 5 Hz, goal tolerance 3.5 cm",
+  "set": {
+   "global_costmap.update_frequency": 5.0,
+   "controller_server.general_goal_checker.xy_goal_tolerance": 0.035
+  }
+ },
+"A5": {
+  "base": "A3",
+  "note": "A3 with a global wall margin of 5 cm instead of 10 cm: 10 cm closed the way of A4 when AMCL's heading was 11 degrees off (2026-12-24 11:33)",
+  "set": {
+   "global_costmap.footprint_padding": 0.05
+  }
+ },
+"A3_R": {
+  "base": "A3",
+  "note": "A3 that tries again by itself (trees/retry.xml): wait, clear the maps, AMCL looks again",
+  "launch": {
+   "tree": "retry.xml",
+   "manager_delay": 5
+  }
+ },
+"A3_RP": {
+  "base": "A3",
+  "note": "A3_R that also plans again every second on the way (trees/replan.xml)",
+  "launch": {
+   "tree": "replan.xml",
+   "manager_delay": 5
+  }
+ },
+"A3_C15": {
+  "base": "A3",
+  "note": "RPP looks 1.5 s ahead for a collision instead of 1.0 s",
+  "set": {
+   "controller_server.FollowPath.max_allowed_time_to_collision_up_to_carrot": 1.5
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A3_C20": {
+  "base": "A3",
+  "note": "RPP looks 2.0 s ahead for a collision instead of 1.0 s",
+  "set": {
+   "controller_server.FollowPath.max_allowed_time_to_collision_up_to_carrot": 2.0
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A3_L20": {
+  "base": "A3",
+  "note": "lookahead 20 cm instead of 26 cm, with the fixed map and AMCL",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.2
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A3_L30": {
+  "base": "A3",
+  "note": "lookahead 30 cm instead of 26 cm, with the fixed map and AMCL",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.3
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A3_L35": {
+  "base": "A3",
+  "note": "lookahead 35 cm instead of 26 cm, with the fixed map and AMCL",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.35
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A3_L40": {
+  "base": "A3",
+  "note": "lookahead 40 cm instead of 26 cm, with the fixed map and AMCL",
+  "set": {
+   "controller_server.FollowPath.lookahead_dist": 0.4
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A3_M": {
+  "base": "A3",
+  "note": "A3 with the other laser model of AMCL (amcl/stage1.jsonl: heading error at the start of a leg 3.6 to 1.6 deg)",
+  "set": {
+   "amcl.laser_model_type": "likelihood_field_prob"
+  },
+  "launch": {
+   "manager_delay": 5
+  }
+ },
+"A6": {
+  "base": "A3_M",
+  "note": "A3_M (AMCL model) with a tree that waits and tries again by itself (trees/stay.xml)",
+  "launch": {
+   "tree": "stay.xml"
+  }
+ },
+"A7": {
+  "base": "A3_M",
+  "note": "A6 that never plans a way around a box: it waits about a minute, then the goal fails (trees/wait.xml)",
+  "launch": {
+   "tree": "wait.xml"
+  }
+ },
+ "A8": {
+  "base": "A7",
+  "note": "A7 that looks 1.5 s ahead for a collision instead of 1.0 s, so it stands 20 cm from a box instead of 12 cm",
+  "set": {
+   "controller_server.FollowPath.max_allowed_time_to_collision_up_to_carrot": 1.5
+  }
+ }
+}

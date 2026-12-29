@@ -50,6 +50,7 @@ whole Pi on average, 45–46 % at most.
 | `sim/` | | | the arena and robot in Gazebo, to try `tb3_nav2` without the robot |
 | `test/` | | | how Nav2 was tested and the results (real robot and Gazebo) |
 | `docs/` | | | videos of the real drives |
+| `tools/` | | | scripts used to tune Cartographer and Nav2 (see `tools/README.md`) |
 
 ## Versions used
 

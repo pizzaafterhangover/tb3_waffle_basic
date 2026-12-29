@@ -1,0 +1,48 @@
+<!-- Plans a new path 10 times a second while following it (the old wait-and-retry tree is in .backup-20261228-bt/).
+     A new path can lead around a box, so the robot may pass close to it when turning. -->
+<root BTCPP_format="4" main_tree_to_execute="Replan10Hz">
+  <BehaviorTree ID="Replan10Hz">
+    <!-- Whole try fails (no path, or no progress): stand still, let AMCL compare 5 more scans with the map,
+         forget what the global map collected and start again (25 times, about a minute). -->
+    <RecoveryNode number_of_retries="25" name="NavigateWithRetries">
+      <Sequence name="PlanThenFollow">
+        <RecoveryNode number_of_retries="1" name="FirstPlanWithRetry">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+          <ForceSuccess><ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/></ForceSuccess>
+        </RecoveryNode>
+        <PipelineSequence name="NavigateWithReplanning">
+          <RateController hz="10.0">
+            <!-- No new path within 25 cm of the goal: every new path makes the controller forget that the robot has
+                 arrived, and it swings between turning to the goal heading and driving closer. -->
+            <Fallback name="PlanUnlessAtGoal">
+              <GoalReached goal="{goal}" robot_base_frame="base_footprint"/>
+              <!-- One failed plan: forget the global map once and plan again before giving up this try. -->
+              <RecoveryNode number_of_retries="1" name="PlanWithRetry">
+                <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+                <ForceSuccess><ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/></ForceSuccess>
+              </RecoveryNode>
+            </Fallback>
+          </RateController>
+          <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker"
+                      progress_checker_id="progress_checker" path_handler_id="PathHandler"/>
+        </PipelineSequence>
+      </Sequence>
+      <Sequence>
+        <!-- Every third time, back out 5 cm: beside a wall there may be no room to turn. Not every time, because the
+             lidar does not see what is right behind the arm. RoundRobin goes on to AlwaysSuccess if backing fails. -->
+        <RoundRobin name="BackUpEveryThirdTime" wrap_around="true">
+          <BackUp backup_dist="0.05" backup_speed="0.05" time_allowance="3.0"/>
+          <AlwaysSuccess/>
+          <AlwaysSuccess/>
+        </RoundRobin>
+        <Repeat num_cycles="5">
+          <Delay delay_msec="400">
+            <!-- ForceSuccess: on the Pi a service sometimes answers too late; that must not end the goal. -->
+            <ForceSuccess><ReinitializeGlobalLocalization service_name="request_nomotion_update"/></ForceSuccess>
+          </Delay>
+        </Repeat>
+        <ForceSuccess><ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/></ForceSuccess>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

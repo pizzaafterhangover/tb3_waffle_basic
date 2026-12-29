@@ -1,0 +1,67 @@
+<root BTCPP_format="4" main_tree_to_execute="Segment">
+  <BehaviorTree ID="Segment">
+    <!-- For the real robot (user, 2026-12-24): get there somehow, go around what stands or moves in the way, take the better way when it is clear again. -->
+    <!-- ForceSuccess: on the Pi a service sometimes answers too late, and a failed step here would end the goal instead of trying again. -->
+    <!-- A new goal during a drive empties {path}, and FollowPath then finishes the old path and reports the new goal as reached: plan at once for a new goal. -->
+    <PipelineSequence name="PlanAtOnceForANewGoal">
+      <GoalUpdatedController>
+        <!-- No way found: mostly a wrong heading, so walls seen by the laser cover the way. Stand still, let AMCL compare
+             5 more scans with the map, forget what the global map collected and plan again (15 times, about 30 s). -->
+        <RecoveryNode number_of_retries="15" name="PlanWithRetries">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+          <Sequence>
+            <Repeat num_cycles="5">
+              <Delay delay_msec="300">
+                <!-- The only ready-made step that calls a service without fields; this service makes AMCL update without motion. -->
+                <ForceSuccess><ReinitializeGlobalLocalization service_name="request_nomotion_update"/></ForceSuccess>
+              </Delay>
+            </Repeat>
+            <ForceSuccess><ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/></ForceSuccess>
+            <Delay delay_msec="500"><AlwaysSuccess/></Delay>
+          </Sequence>
+        </RecoveryNode>
+      </GoalUpdatedController>
+      <!-- The controller stopped before something: wait or back out, plan again, go on (25 times, then the goal fails). No path found: keep the old one. -->
+      <RecoveryNode number_of_retries="25" name="FollowWithRetries">
+        <PipelineSequence>
+          <!-- Twice a second a new path with what the laser sees now: a way around ahead of time, and the short way again once it is clear. -->
+          <RateController hz="2.0">
+            <ForceSuccess>
+              <Sequence>
+                <!-- Not on the last 0.4 m: a new path there makes the robot turn along the path again instead of to the goal. -->
+                <Inverter><IsGoalNearby path="{path}" proximity_threshold="0.4" max_robot_pose_search_dist="1.5"/></Inverter>
+                <ComputePathToPose goal="{goal}" path="{new_path}" planner_id="GridBased"/>
+                <SetBlackboard value="{new_path}" output_key="path"/>
+              </Sequence>
+            </ForceSuccess>
+          </RateController>
+          <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker"
+                      progress_checker_id="progress_checker" path_handler_id="PathHandler"/>
+        </PipelineSequence>
+        <Sequence>
+          <!-- By turns: wait 2 s, or 15 cm back at 5 cm/s. Close to a wall the robot cannot turn, and backwards is the only way out.
+               The lidar does not see behind the arm: BackUp only knows what the near map remembers, so keep it short and slow. -->
+          <RoundRobin wrap_around="true" name="WaitThenBackUp">
+            <Repeat num_cycles="5">
+              <Delay delay_msec="400">
+                <ForceSuccess><ReinitializeGlobalLocalization service_name="request_nomotion_update"/></ForceSuccess>
+              </Delay>
+            </Repeat>
+            <!-- A rear corner touches the wall after about 110 deg of the turn, and the way back is shut too: turn back first. Spin refuses the side that is shut, so one of the two fits. -->
+            <Fallback name="BackOut">
+              <BackUp backup_dist="0.15" backup_speed="0.05" time_allowance="6.0"/>
+              <Sequence><Spin spin_dist="1.9" time_allowance="6.0"/><BackUp backup_dist="0.15" backup_speed="0.05" time_allowance="6.0"/></Sequence>
+              <Sequence><Spin spin_dist="-1.9" time_allowance="6.0"/><BackUp backup_dist="0.15" backup_speed="0.05" time_allowance="6.0"/></Sequence>
+            </Fallback>
+          </RoundRobin>
+          <ForceSuccess>
+            <Sequence>
+              <ComputePathToPose goal="{goal}" path="{new_path}" planner_id="GridBased"/>
+              <SetBlackboard value="{new_path}" output_key="path"/>
+            </Sequence>
+          </ForceSuccess>
+        </Sequence>
+      </RecoveryNode>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

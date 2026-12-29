@@ -1,0 +1,35 @@
+<root BTCPP_format="4" main_tree_to_execute="Segment">
+  <BehaviorTree ID="Segment">
+    <!-- retry.xml, and a new path every second on the way. When no new path is found the robot stays on the old one; the controller still stops before obstacles. -->
+    <RecoveryNode number_of_retries="6" name="SegmentWithRetries">
+      <Sequence>
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        <PipelineSequence>
+          <RateController hz="1.0">
+            <ForceSuccess>
+              <Sequence>
+                <!-- Not on the last 0.4 m: a new path there makes the robot turn along the path again instead of to the goal. -->
+                <Inverter><IsGoalNearby path="{path}" proximity_threshold="0.4" max_robot_pose_search_dist="1.5"/></Inverter>
+                <ComputePathToPose goal="{goal}" path="{new_path}" planner_id="GridBased"/>
+                <SetBlackboard value="{new_path}" output_key="path"/>
+              </Sequence>
+            </ForceSuccess>
+          </RateController>
+          <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker"
+                      progress_checker_id="progress_checker" path_handler_id="PathHandler"/>
+        </PipelineSequence>
+      </Sequence>
+      <Sequence>
+        <Repeat num_cycles="5">
+          <Delay delay_msec="300">
+            <!-- The only ready-made step that calls a service without fields. This service makes AMCL compare one more scan with the map. -->
+            <ReinitializeGlobalLocalization service_name="request_nomotion_update"/>
+          </Delay>
+        </Repeat>
+        <ClearEntireCostmap service_name="local_costmap/clear_entirely_local_costmap"/>
+        <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+        <Delay delay_msec="500"><AlwaysSuccess/></Delay>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

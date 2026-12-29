@@ -1,0 +1,33 @@
+<root BTCPP_format="4" main_tree_to_execute="Segment">
+  <BehaviorTree ID="Segment">
+    <!-- navigate.xml that tries again by itself. No driving backwards and no way around a box. -->
+    <Sequence>
+      <!-- No way found: mostly a wrong heading, so walls seen by the laser cover the way. Stand still, let AMCL compare
+           5 more scans with the map, forget what the global map collected and plan again (3 times). -->
+      <RecoveryNode number_of_retries="3" name="PlanWithRetries">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        <Sequence>
+          <Repeat num_cycles="5">
+            <Delay delay_msec="300">
+              <!-- The only ready-made step that calls a service without fields; this service makes AMCL update without motion. -->
+              <ReinitializeGlobalLocalization service_name="request_nomotion_update"/>
+            </Delay>
+          </Repeat>
+          <ClearEntireCostmap service_name="global_costmap/clear_entirely_global_costmap"/>
+          <Delay delay_msec="500"><AlwaysSuccess/></Delay>
+        </Sequence>
+      </RecoveryNode>
+      <!-- Something stands on the way: wait 2 s and follow the same path again (25 times, about a minute), then the goal fails.
+           A new path would lead around it, and turning next to a box brings a corner of the robot to 4 cm from it. -->
+      <RecoveryNode number_of_retries="25" name="FollowWithRetries">
+        <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker"
+                    progress_checker_id="progress_checker" path_handler_id="PathHandler"/>
+        <Repeat num_cycles="5">
+          <Delay delay_msec="400">
+            <ReinitializeGlobalLocalization service_name="request_nomotion_update"/>
+          </Delay>
+        </Repeat>
+      </RecoveryNode>
+    </Sequence>
+  </BehaviorTree>
+</root>

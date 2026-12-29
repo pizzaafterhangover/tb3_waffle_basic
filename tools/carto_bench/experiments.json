@@ -1,0 +1,884 @@
+{
+ "E0": {},
+ "E1": {
+  "lua": [
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1"
+  ]
+ },
+ "E2a": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.use_online_correlative_scan_matching = false"
+  ]
+ },
+ "E2b": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)"
+  ]
+ },
+ "E3a": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.5)"
+  ]
+ },
+ "E3b": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(1.0)"
+  ]
+ },
+ "E4a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.ceres_solver_options.num_threads = 2"
+  ]
+ },
+ "E4b": {
+  "lua": [
+   "MAP_BUILDER.num_background_threads = 2"
+  ]
+ },
+ "E5a": {
+  "lua": [
+   "POSE_GRAPH.optimize_every_n_nodes = 120"
+  ]
+ },
+ "E5b": {
+  "lua": [
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.2"
+  ]
+ },
+ "E6a": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.voxel_filter_size = 0.05"
+  ]
+ },
+ "E6b": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100"
+  ]
+ },
+ "E7": {
+  "grid_period": 2.0
+ },
+ "E8": {
+  "lua": [
+   "POSE_GRAPH.optimize_every_n_nodes = 0"
+  ]
+ },
+ "E9a": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.max_range = 8.0"
+  ]
+ },
+ "E9b": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.max_range = 12.0",
+   "TRAJECTORY_BUILDER_2D.missing_data_ray_length = 5.0"
+  ]
+ },
+ "E10a": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 10."
+  ]
+ },
+ "E10b": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 1."
+  ]
+ },
+ "E11": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.use_imu_data = true"
+  ]
+ },
+ "E12a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e2"
+  ]
+ },
+ "E12b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 0."
+  ]
+ },
+ "E12c": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4"
+  ]
+ },
+ "E12d": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e3"
+  ]
+ },
+ "E12e": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 3e4"
+  ]
+ },
+ "E12c_E13a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e4"
+  ]
+ },
+ "E12c_E13b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e3"
+  ]
+ },
+ "E12c_E13c": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e2"
+  ]
+ },
+ "E12d_E13a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e3",
+   "POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e4"
+  ]
+ },
+ "E12d_E13b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e3",
+   "POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e3"
+  ]
+ },
+ "E12d_E13c": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e3",
+   "POSE_GRAPH.optimization_problem.odometry_translation_weight = 1e2"
+  ]
+ },
+ "E12c_E10a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 10."
+  ]
+ },
+ "E12c_E10b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.ceres_scan_matcher.rotation_weight = 1."
+  ]
+ },
+ "B1": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4"
+  ]
+ },
+ "B1_E1": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1"
+  ]
+ },
+ "B1_E2b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)"
+  ]
+ },
+ "B1_E3_02": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.2)"
+  ]
+ },
+ "B1_E3_03": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.3)"
+  ]
+ },
+ "B1_E3_05": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(0.5)"
+  ]
+ },
+ "B1_E3_10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.motion_filter.max_angle_radians = math.rad(1.0)"
+  ]
+ },
+ "B1_E4a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.optimization_problem.ceres_solver_options.num_threads = 2"
+  ]
+ },
+ "B1_E4b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "MAP_BUILDER.num_background_threads = 2"
+  ]
+ },
+ "B1_E5a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.optimize_every_n_nodes = 120"
+  ]
+ },
+ "B1_E5b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.2"
+  ]
+ },
+ "B1_E6a": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.voxel_filter_size = 0.05"
+  ]
+ },
+ "B1_E6b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100"
+  ]
+ },
+ "B1_E7": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4"
+  ],
+  "grid_period": 2.0
+ },
+ "B1_E9b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "TRAJECTORY_BUILDER_2D.max_range = 12.0",
+   "TRAJECTORY_BUILDER_2D.missing_data_ray_length = 5.0"
+  ]
+ },
+ "B1_E5b_01": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1"
+  ]
+ },
+ "B1_E14_03": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.constraint_builder.max_constraint_distance = 3."
+  ]
+ },
+ "B1_E14_02": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.constraint_builder.max_constraint_distance = 2."
+  ]
+ },
+ "B1_E15": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 1, min_covered_area = 2, min_added_submaps_count = 5 }"
+  ]
+ },
+ "B1_E15b": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 1, min_covered_area = 0.5, min_added_submaps_count = 5 }"
+  ]
+ },
+ "B1_E15c": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 2, min_covered_area = 0.5, min_added_submaps_count = 5 }"
+  ]
+ },
+ "C1": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)"
+  ]
+ },
+ "C2": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1"
+  ]
+ },
+ "C3": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.voxel_filter_size = 0.05"
+  ]
+ },
+ "C4": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100"
+  ]
+ },
+ "C5": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.voxel_filter_size = 0.05",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100"
+  ]
+ },
+ "C2_S05": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.05"
+  ]
+ },
+ "C2_P150": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 150"
+  ]
+ },
+ "C2_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S05_P100_N90": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.05",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100"
+  ]
+ },
+ "G_S05_P100_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.05",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S05_P150_N90": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.05",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 150"
+  ]
+ },
+ "G_S05_P150_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.05",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 150",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S05_P200_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.05",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S10_P100_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S10_P150_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.1",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 150",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S15_P100_N90": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100"
+  ]
+ },
+ "G_S15_P100_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S15_P150_N90": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 150"
+  ]
+ },
+ "G_S15_P150_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 150",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "G_S15_P200_N90": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15"
+  ]
+ },
+ "G_S15_P200_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "T2_S15": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 2, min_covered_area = 0.5, min_added_submaps_count = 5 }"
+  ]
+ },
+ "T3_S15": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }"
+  ]
+ },
+ "T2_S30": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 2, min_covered_area = 0.5, min_added_submaps_count = 5 }"
+  ]
+ },
+ "T3_S30": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }"
+  ]
+ },
+ "CTRL_cpu_up": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(40.)"
+  ]
+ },
+ "CTRL_acc_down": {
+  "lua": [
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.25"
+  ]
+ },
+ "G_S30_P100_N120": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120"
+  ]
+ },
+ "T3_S15_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "T3_S15_W05": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 0.5"
+  ]
+ },
+ "T3_S30_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "T3_S30_W05": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 0.5"
+  ]
+ },
+ "G_S15_P100_N120_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "G_S30_P100_N120_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "G_S30_P200_N120_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 200",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "G_S30_P100_N90_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 90",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "G_S30_P100_N120_W10_E45": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "POSE_GRAPH.optimize_every_n_nodes = 45"
+  ]
+ },
+ "G_S100_P100_N120_W10": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 1.0",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "G_S30_P100_N120_W10_R025": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.025"
+  ]
+ },
+ "T3_S30_W10_R025": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.025"
+  ]
+ },
+ "T3_S30_W10_P200": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 200",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0"
+  ]
+ },
+ "T3_S30_W10_R025_P200": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 200",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.5, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.025"
+  ]
+ },
+ "T3a10_S30_W10_R025": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.1, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.025"
+  ]
+ },
+ "T3a05_S30_W10_R025": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.3",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.overlapping_submaps_trimmer_2d = { fresh_submaps_count = 3, min_covered_area = 0.05, min_added_submaps_count = 5 }",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.025"
+  ]
+ },
+ "G_S15_P100_N120_W10_R025": {
+  "lua": [
+   "POSE_GRAPH.optimization_problem.odometry_rotation_weight = 1e4",
+   "options.pose_publish_period_sec = 0.02",
+   "options.submap_publish_period_sec = 0.5",
+   "options.trajectory_publish_period_sec = 0.1",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.linear_search_window = 0.05",
+   "TRAJECTORY_BUILDER_2D.real_time_correlative_scan_matcher.angular_search_window = math.rad(10.)",
+   "POSE_GRAPH.constraint_builder.sampling_ratio = 0.15",
+   "TRAJECTORY_BUILDER_2D.adaptive_voxel_filter.min_num_points = 100",
+   "TRAJECTORY_BUILDER_2D.submaps.num_range_data = 120",
+   "POSE_GRAPH.constraint_builder.fast_correlative_scan_matcher.linear_search_window = 1.0",
+   "TRAJECTORY_BUILDER_2D.submaps.grid_options_2d.resolution = 0.025"
+  ]
+ }
+}
