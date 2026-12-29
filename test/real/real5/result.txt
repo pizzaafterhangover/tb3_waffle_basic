@@ -1,0 +1,48 @@
+1229_105346_real5: 목표 7개, 도착 7개
+
+목표  결과    시간   서 있던 시간  목표 앞 회전  도착 오차(추정)  라이다로 잰 최소 거리  지도 벽까지(추정)
+  1   도착    9.2초     0.3초          5도     5.7cm   3도            12.2cm            13.4cm
+  2   도착   23.6초     1.0초         22도     5.5cm   1도             4.3cm             2.0cm
+  3   도착   18.0초     1.3초         11도     5.1cm   1도             5.3cm             2.9cm
+  4   도착   23.5초     0.4초         19도     2.7cm   0도             8.3cm             3.3cm
+  5   도착   24.3초     0.2초         12도     6.0cm   1도             1.3cm             1.2cm
+  6   도착   39.4초    11.7초         14도     2.7cm   2도             2.6cm             0.5cm
+  7   도착   29.9초     0.2초        203도    10.8cm   5도             7.3cm             0.6cm
+
+라이다: 9.9번/초, 가장 긴 공백 0.61초
+거른 라이다: 9.9번/초, 가장 긴 공백 0.62초
+바퀴 위치: 50.0번/초, 가장 긴 공백 0.48초
+전역 경로: 5.0번/초, 가장 긴 공백 2.60초
+속도 명령: 19.9번/초, 가장 긴 공백 1.96초
+지도와 라이다의 어긋남: 중앙값 1.4cm, 95% 3.0cm
+놓친 제어 주기 0번, 진행 못 함 0번, 충돌 감시 개입 0번
+  경고 14번 controller_server: Optimizer fail to compute path
+  경고 2번 planner_server: Planner loop missed its desired rate of # Hz. Current loop rate is # Hz Waited #s for costmap update.
+  경고 1번 rosbag2_recorder: No input serialization format specified, using default rmw serialization format: 'cdr'.
+  경고 1번 controller_server: Near collision cost is set higher than INSCRIBED_INFLATED_OBSTACLE
+  경고 1번 bt_navigator: error_code_name_prefixes parameters were not set. Using default values of: assisted_teleop backup compute_path
+  경고 1번 global_costmap.global_costmap: StaticLayer: Costmap origin coordinates are not perfectly aligned with the resolution. This may cause misalign
+  경고 1번 lidar_node: New subscription discovered on topic '/scan', requesting incompatible QoS. No messages will be sent to it. Las
+  경고 1번 amcl: New subscription discovered on topic '/particle_cloud', requesting incompatible QoS. No messages will be sent 
+
+CPU 주행 중: 평균 39%, 95% 43%, 최대 46% (한도 70%), 기록 전체 최대 99%
+온도 최대 55도, 클럭 최소 1800MHz, 남은 메모리 최소 2402MB
+코어 하나를 100%로 본 프로세스별 평균:
+   24.1%  controller_server
+   16.0%  bt_navigator
+   11.8%  lifecycle_manager
+   11.7%  planner_server
+   11.0%  amcl
+   11.0%  ros2 bag  (기록 자체)
+   10.4%  collision_monitor
+    9.4%  drive
+    8.8%  kernel
+    8.7%  velocity_smoother
+    8.3%  behavior_server
+    6.2%  waypoint_follower
+    4.6%  map_server
+    4.1%  nav2_rec.py real5  (기록 자체)
+    3.2%  single_coin_d4_node
+    1.6%  ros2 launch
+
+그림: /home/pa28/workspaces/waffle_mpx/nav_bench/mppi/real/1229_105346_real5/result.png

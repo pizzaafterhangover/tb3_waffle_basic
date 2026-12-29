@@ -1,0 +1,336 @@
+# Values from waffle_mpx/nav_bench A8 (tested in Gazebo and on the Pi, 2026-12-24) with 0.26 m/s,
+# except the planner (NavFn with A* here, Dijkstra there) and the controller: MPPI behind a rotation shim.
+# Those values were tuned in Gazebo and load-tested on the Pi on 2026-12-28 (waffle_mpx/nav_bench/mppi),
+# not yet driven on the real robot. Every LiDAR user reads /scan_filtered, which nav2.launch.py makes
+# from /scan without the folded arm.
+map_server:
+  ros__parameters:
+    frame_id: map
+
+amcl:
+  ros__parameters:
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: scan_filtered
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    # The other model halved the heading error at the start of a leg (3.6 -> 1.6 deg).
+    laser_model_type: likelihood_field_prob
+    laser_max_range: 3.5
+    min_particles: 500
+    max_particles: 2000
+    max_beams: 60
+    # Correct every 10 cm / 0.1 rad: the largest error in two recorded drives fell from ~12 cm to ~8 cm.
+    update_min_d: 0.1
+    update_min_a: 0.1
+    # Start where the map was started. Elsewhere: set it with "2D Pose Estimate" in RViz.
+    set_initial_pose: true
+    initial_pose: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
+
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: odom
+    bt_loop_duration: 50
+    filter_duration: 0.3
+    navigators: [navigate_to_pose]
+    navigate_to_pose:
+      plugin: nav2_bt_navigator::NavigateToPoseNavigator
+    # The 20 ms default is too tight on a busy Pi.
+    default_server_timeout: 500
+
+planner_server:
+  ros__parameters:
+    expected_planner_frequency: 10.0
+    planner_plugins: [GridBased]
+    GridBased:
+      plugin: nav2_navfn_planner::NavfnPlanner
+      # A*: searches toward the goal instead of in every direction; same path quality on this map.
+      use_astar: true
+      allow_unknown: true
+      tolerance: 0.025
+
+controller_server:
+  ros__parameters:
+    # Same step as model_dt below. With 30 time steps this halves the controller's load on the Pi (40 -> 19 % of a core).
+    controller_frequency: 10.0
+    enable_stamped_cmd_vel: true
+    failure_tolerance: 0.6
+    progress_checker_plugins: [progress_checker]
+    goal_checker_plugins: [general_goal_checker]
+    path_handler_plugins: [PathHandler]
+    controller_plugins: [FollowPath]
+    # Turning in place counts as no movement; a half turn takes about 4 s.
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.08
+      movement_time_allowance: 18.0
+    general_goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      # AMCL moves 3-5 cm while the robot turns on the spot: 0.045 without a buffer fell in and out of the goal.
+      xy_goal_tolerance: 0.06
+      yaw_goal_tolerance: 0.065
+      stateful: true
+      xy_goal_tolerance_buffer: 0.05
+    PathHandler:
+      plugin: nav2_controller::FeasiblePathHandler
+      prune_distance: 2.0
+    # The shim turns on the spot toward the path or the goal heading, then MPPI drives. In Gazebo MPPI alone
+    # often stopped beside a goal and did not turn: with forward speeds only, standing still scored best.
+    # If turning would hit something, the shim leaves it to MPPI.
+    # MPPI samples batch_size noisy control sequences, rolls each out time_steps x model_dt ahead and blends them
+    # by critic cost. vx_min -0.1: may back out slowly. CPU grows with batch_size x time_steps; lower batch_size first if the Pi lags.
+    FollowPath:
+      plugin: nav2_rotation_shim_controller::RotationShimController
+      angular_dist_threshold: 1.0
+      angular_disengage_threshold: 0.3
+      forward_sampling_distance: 0.3
+      rotate_to_heading_angular_vel: 1.0
+      max_angular_accel: 3.2
+      simulate_ahead_time: 0.5
+      rotate_to_goal_heading: true
+      closed_loop: false
+      # Toward the path only at the start of a goal, not after every new path.
+      rotate_to_heading_once: true
+      primary_controller:
+        plugin: nav2_mppi_controller::MPPIController
+        motion_model: DiffDrive
+        # Lyrical loads the motion model as a plugin named after motion_model.
+        DiffDrive:
+          plugin: mppi::DiffDriveMotionModel
+        # 30 x 0.1 s = 3 s ahead, about 78 cm at 0.26 m/s.
+        time_steps: 30
+        model_dt: 0.1
+        batch_size: 1000
+        iteration_count: 1
+        vx_std: 0.2
+        vy_std: 0.0
+        wz_std: 0.4
+        vx_max: 0.26
+        vx_min: -0.1
+        vy_max: 0.0
+        wz_max: 1.0
+        ax_max: 3.0
+        ax_min: -3.0
+        az_max: 3.5
+        temperature: 0.3
+        gamma: 0.015
+        transform_tolerance: 0.2
+        regenerate_noises: false
+        visualize: false
+        # threshold_to_consider / offset_from_furthest below are scaled down from the Nav2 defaults (made for
+        # 0.5 m/s): with them the path critics were never on and the robot cut straight at the goal.
+        critics: [ConstraintCritic, CostCritic, GoalCritic, GoalAngleCritic, PathAlignCritic,
+                  PathFollowCritic, PathAngleCritic, PreferForwardCritic]
+        ConstraintCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 4.0
+        GoalCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 10.0
+          threshold_to_consider: 0.6
+        GoalAngleCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 3.0
+          threshold_to_consider: 0.045
+        PreferForwardCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 5.0
+          threshold_to_consider: 0.3
+        CostCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 6.0
+          critical_cost: 300.0
+          consider_footprint: true
+          collision_cost: 1000000.0
+          # Closer to the goal than this only touching a wall costs. At 1.0 the robot cut a wall end by 1.4 cm.
+          near_goal_distance: 0.4
+          trajectory_point_step: 2
+          # Default 253 is the ring ~12 cm from walls: there the robot stood still 50 cm before narrow goals.
+          near_collision_cost: 254
+        PathAlignCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 14.0
+          max_path_occupancy_ratio: 0.05
+          trajectory_point_step: 4
+          threshold_to_consider: 0.045
+          offset_from_furthest: 4
+          use_path_orientations: false
+        PathFollowCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 5.0
+          offset_from_furthest: 5
+          threshold_to_consider: 0.6
+        PathAngleCritic:
+          enabled: true
+          cost_power: 1
+          cost_weight: 5.0
+          offset_from_furthest: 4
+          threshold_to_consider: 0.045
+          max_angle_to_furthest: 0.4
+          mode: 0
+
+# Controller output -> speed limits -> collision_monitor.
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    enable_stamped_cmd_vel: true
+    scale_velocities: false
+    feedback: OPEN_LOOP
+    max_velocity: [0.26, 0.0, 1.0]
+    min_velocity: [-0.1, 0.0, -1.0]
+    max_accel: [3.0, 0.0, 3.5]
+    max_decel: [-3.0, 0.0, -3.5]
+    velocity_timeout: 1.0
+
+# Last stop before the wheels. The LiDAR is 0.13 m up: anything lower is invisible.
+collision_monitor:
+  ros__parameters:
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    enable_stamped_cmd_vel: true
+    cmd_vel_in_topic: cmd_vel_smoothed
+    cmd_vel_out_topic: cmd_vel
+    transform_tolerance: 0.2
+    source_timeout: 1.0
+    polygons: [FootprintApproach, StopZone]
+    # Slows down when the footprint would touch something within 1.2 s.
+    FootprintApproach:
+      type: polygon
+      action_type: approach
+      footprint_topic: local_costmap/published_footprint
+      time_before_collision: 1.2
+      simulation_time_step: 0.1
+      min_points: 6
+    # Stops for 3+ points within 4 cm of the front. Front only: nothing stops it here while it reverses.
+    StopZone:
+      type: velocity_polygon
+      action_type: stop
+      min_points: 3
+      holonomic: false
+      velocity_polygons: [forward, turn]
+      forward:
+        points: "[[0.165, 0.14], [0.165, -0.14], [0.125, -0.14], [0.125, 0.14]]"
+        linear_min: 0.005
+        linear_max: 1.0
+        theta_min: -2.0
+        theta_max: 2.0
+      # Off while turning in place (a tiny box no point can reach), or it could never turn away from a wall.
+      turn:
+        points: "[[0.01, 0.01], [0.01, -0.01], [-0.01, -0.01], [-0.01, 0.01]]"
+        linear_min: -1.0
+        linear_max: 0.005
+        theta_min: -2.0
+        theta_max: 2.0
+    observation_sources: [scan]
+    scan:
+      type: scan
+      topic: scan_filtered
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: base_footprint
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      resolution: 0.05
+      track_unknown_space: true
+      # Longer at the back: the robot's center is ahead of the body's center. 10 cm padding keeps paths off the walls.
+      footprint: "[[-0.205, -0.16], [0.125, -0.16], [0.125, 0.16], [-0.205, 0.16]]"
+      footprint_padding: 0.1
+      always_send_full_costmap: true
+      plugins: [static_layer, obstacle_layer, inflation_layer]
+      static_layer:
+        plugin: nav2_costmap_2d::StaticLayer
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: scan
+        scan:
+          topic: scan_filtered
+          data_type: LaserScan
+          # Must be set: the default 0.0 drops every point, as the LiDAR is 0.13 m up.
+          max_obstacle_height: 2.0
+          marking: true
+          clearing: true
+          obstacle_max_range: 2.5
+          raytrace_max_range: 3.0
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.7
+        # Falls off fast, or a wide way costs as much as a short one and the path cuts corners (3.0: 18 cm, 5.0: 35 cm).
+        cost_scaling_factor: 5.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: base_footprint
+      rolling_window: true
+      width: 3
+      height: 3
+      # Finer than the map: with 5 cm cells a wall piece looked too near and turning in narrow slots was blocked.
+      resolution: 0.025
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      footprint: "[[-0.205, -0.16], [0.125, -0.16], [0.125, 0.16], [-0.205, 0.16]]"
+      always_send_full_costmap: true
+      plugins: [voxel_layer, inflation_layer]
+      voxel_layer:
+        plugin: nav2_costmap_2d::VoxelLayer
+        publish_voxel_map: true
+        origin_z: 0.0
+        z_resolution: 0.05
+        z_voxels: 16
+        max_obstacle_height: 2.0
+        mark_threshold: 0
+        observation_sources: scan
+        scan:
+          topic: scan_filtered
+          data_type: LaserScan
+          max_obstacle_height: 2.0
+          marking: true
+          clearing: true
+          obstacle_max_range: 2.5
+          raytrace_max_range: 3.0
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.7
+        cost_scaling_factor: 3.0
+
+waypoint_follower:
+  ros__parameters:
+    loop_rate: 20
+    stop_on_failure: false
+    waypoint_task_executor_plugin: wait_at_waypoint
+    wait_at_waypoint:
+      plugin: nav2_waypoint_follower::WaitAtWaypoint
+      enabled: true
+      waypoint_pause_duration: 200
+
+behavior_server:
+  ros__parameters:
+    local_frame: odom
+    global_frame: map
+    robot_base_frame: base_footprint
+    cycle_frequency: 10.0
+    transform_tolerance: 0.1
+    simulate_ahead_time: 2.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "wait"]
+    spin: {plugin: nav2_behaviors::Spin}
+    backup: {plugin: nav2_behaviors::BackUp}
+    drive_on_heading: {plugin: nav2_behaviors::DriveOnHeading}
+    wait: {plugin: nav2_behaviors::Wait}
+    # Slower than the shim and the velocity smoother (1.0 rad/s); navigate.xml uses spin and backup.
+    max_rotational_vel: 0.55
+    min_rotational_vel: 0.2
+    rotational_acc_lim: 3.5

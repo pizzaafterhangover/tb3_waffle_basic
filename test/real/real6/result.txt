@@ -1,0 +1,46 @@
+1229_105947_real6: 목표 7개, 도착 7개
+
+목표  결과    시간   서 있던 시간  목표 앞 회전  도착 오차(추정)  라이다로 잰 최소 거리  지도 벽까지(추정)
+  1   도착   17.9초     3.4초         20도     4.1cm   0도             7.3cm             3.9cm
+  2   도착   30.6초     3.5초         35도     5.7cm   6도             0.3cm             0.0cm
+  3   도착   17.1초     0.1초         16도     5.7cm   2도             7.9cm             3.4cm
+  4   도착   43.3초     0.2초         18도     2.5cm   3도             2.6cm             1.8cm
+  5   도착   25.3초     0.3초         14도     6.4cm   4도             6.1cm             1.4cm
+  6   도착   18.4초     1.2초          9도     3.6cm   2도             4.1cm             0.0cm
+  7   도착   30.4초     0.2초        190도    12.2cm   1도             7.4cm             1.8cm
+
+라이다: 9.9번/초, 가장 긴 공백 0.61초
+거른 라이다: 9.9번/초, 가장 긴 공백 0.61초
+바퀴 위치: 50.0번/초, 가장 긴 공백 0.48초
+전역 경로: 5.0번/초, 가장 긴 공백 3.45초
+속도 명령: 20.1번/초, 가장 긴 공백 1.94초
+지도와 라이다의 어긋남: 중앙값 1.3cm, 95% 3.5cm
+놓친 제어 주기 0번, 진행 못 함 0번, 충돌 감시 개입 0번
+  경고 6번 controller_server: The last pose of the local plan is # m away from the global goal
+  경고 4번 controller_server: Optimizer fail to compute path
+  경고 3번 planner_server: GridBasedplugin failed to plan from (#, #) [q: #, #, #, #] (yaw: #) to (#, #) [q: #, #, #, #] (yaw: #): "Faile
+  경고 3번 planner_server: [compute_path_to_pose] [ActionServer] Aborting handle. error_code:#, error_msg:'GridBasedplugin failed to plan
+  경고 2번 planner_server: Planner loop missed its desired rate of # Hz. Current loop rate is # Hz Waited #s for costmap update.
+  경고 1번 rosbag2_recorder: No input serialization format specified, using default rmw serialization format: 'cdr'.
+
+CPU 주행 중: 평균 40%, 95% 44%, 최대 45% (한도 70%), 기록 전체 최대 63%
+온도 최대 57도, 클럭 최소 1800MHz, 남은 메모리 최소 2389MB
+코어 하나를 100%로 본 프로세스별 평균:
+   24.5%  controller_server
+   16.5%  bt_navigator
+   12.0%  planner_server
+   11.9%  lifecycle_manager
+   11.2%  amcl
+   10.8%  ros2 bag  (기록 자체)
+   10.5%  collision_monitor
+    9.6%  drive
+    8.8%  velocity_smoother
+    8.8%  kernel
+    8.4%  behavior_server
+    6.3%  waypoint_follower
+    4.6%  map_server
+    4.0%  nav2_rec.py real6  (기록 자체)
+    3.2%  single_coin_d4_node
+    1.6%  ros2 launch
+
+그림: /home/pa28/workspaces/waffle_mpx/nav_bench/mppi/real/1229_105947_real6/result.png

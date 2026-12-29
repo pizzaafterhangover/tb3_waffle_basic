@@ -35,6 +35,26 @@ footprint taken as a box, so on the safe side). Something crossing in front of
 the robot was not tried on the real robot, and neither was a fresh Nav2 start with
 the footprint from the file.
 
+### Recordings
+
+`test/real/real5/` and `test/real/real6/` hold what was recorded on the Pi with
+`tools/nav_bench/mppi/nav2_rec.py` (about 7 MB each):
+
+| File | What |
+|---|---|
+| `bag/` | ROS 2 bag (MCAP, zstd-compressed, every message of the original): `/scan`, `/scan_filtered`, `/odom`, `/tf`, `/tf_static`, `/map`, `/plan`, `/amcl_pose`, `/cmd_vel*`, both costmaps, `/rosout` |
+| `cpu.jsonl` | CPU of every process on the Pi, once a second |
+| `nav2.yaml`, `navigate.xml` | the Nav2 files that ran (same values as now; comments older) |
+| `result.txt`, `result.png` | the numbers and picture from `tools/nav_bench/mppi/real.py` (Korean) |
+
+```bash
+ros2 bag info test/real/real6/bag
+ros2 bag play test/real/real6/bag          # with RViz: map, plan, scan, tf
+python3 tools/nav_bench/mppi/real.py test/real/real6
+```
+
+Positions in them are AMCL's estimate; there is no outside measurement.
+
 ## Gazebo
 
 Arrived / goals. Original values = `nav2.yaml` before 2026-12-28; W3 = the tuned
