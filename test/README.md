@@ -44,7 +44,7 @@ the footprint from the file.
 |---|---|
 | `bag/` | ROS 2 bag (MCAP, zstd-compressed, every message of the original): `/scan`, `/scan_filtered`, `/odom`, `/tf`, `/tf_static`, `/map`, `/plan`, `/amcl_pose`, `/cmd_vel*`, both costmaps, `/rosout` |
 | `cpu.jsonl` | CPU of every process on the Pi, once a second |
-| `nav2.yaml`, `navigate.xml` | the Nav2 files that ran (same values as now; comments older) |
+| `nav2.yaml`, `navigate.xml` | the files Nav2 started with. They still have the box footprint with 0.1 m padding: the final footprint and 0.03 m padding were set with `ros2 param set` during the drive. Everything else is as now |
 | `result.txt`, `result.png` | the numbers and picture from `tools/nav_bench/mppi/real.py` (Korean) |
 
 ```bash
